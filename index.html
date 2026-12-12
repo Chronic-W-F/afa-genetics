@@ -81,46 +81,56 @@ h2{
   margin-top:14px;
   font-size:.95rem;
 }
-.strain-card{
-  max-width:720px;
-  margin:14px auto;
-  border:2px solid #39ff14;
-  border-radius:18px;
-  background:#050505;
-  box-shadow:0 0 12px #39ff14;
-  overflow:hidden;
-  text-align:left;
-  content-visibility:auto;
-  contain-intrinsic-size:600px;
+.catalog-filters{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+  margin:12px auto;
+  max-width:650px;
 }
-.strain-img{
-  width:100%;
-  height:auto;
-  display:block;
-  border-bottom:1px solid #145214;
-  background:#050505;
+.search-card label{display:block;text-align:left;font-weight:bold}
+.search-card>label{max-width:650px;margin:0 auto 6px}
+#searchInput{display:block;box-sizing:border-box;margin:0 auto;width:100%;outline-offset:3px}
+#searchInput:focus-visible{outline:2px solid #fff}
+.catalog-filters select{
+  display:block;width:100%;min-height:44px;margin-top:5px;
+  padding:8px;color:#fff;background:#101410;border:1px solid #729765;
+  border-radius:8px;font:inherit;font-weight:normal;color-scheme:dark;
+}
+.alphabet-control{margin:12px auto}
+.alphabet-control summary{cursor:pointer;min-height:32px}
+#letterSelection{color:#a8ee9a}
+.empty-catalog{color:#bbb;padding:18px}
+.strain-card{
+  max-width:720px;margin:10px auto;
+  border:1px solid #255a26;border-radius:14px;background:#080b08;
+  overflow:hidden;text-align:left;scroll-margin-top:85px;
 }
 .strain-button{
-  width:100%;
-  border:0;
-  background:transparent;
-  color:#fff;
-  padding:18px;
-  font-size:1.15rem;
-  font-weight:bold;
-  text-align:left;
-  cursor:pointer;
+  width:100%;min-height:78px;display:grid;align-items:center;
+  grid-template-columns:64px minmax(0,1fr) 24px;gap:12px;
+  border:0;background:transparent;color:#fff;padding:10px 14px;
+  font:inherit;text-align:left;cursor:pointer;
 }
-.strain-button span{
-  color:#39ff14;
-  float:right;
+.strain-button:focus-visible{outline:2px solid #b2ff9b;outline-offset:-3px}
+.strain-thumb{
+  display:block;width:64px;height:56px;object-fit:cover;
+  border-radius:7px;background:#172117;grid-column:1;
 }
-.strain-details{
-  display:none;
-  padding:0 18px 18px;
-  color:#ddd;
-  line-height:1.45;
-  border-top:1px solid #145214;
+.strain-summary{grid-column:2}
+.strain-summary strong{display:block;font-size:1.05rem;overflow-wrap:anywhere}
+.strain-summary small{display:block;color:#b8cbb5;margin-top:4px;font-size:.83rem}
+.strain-indicator{grid-column:3;color:#39ff14;text-align:center;font-size:1.35rem}
+.strain-details{padding:14px 18px 18px;color:#ddd;line-height:1.45;border-top:1px solid #145214}
+.strain-img{display:block;width:100%;height:auto;max-height:500px;object-fit:contain;margin:0 auto 12px;background:#050505}
+section{scroll-margin-top:85px}
+@media(max-width:600px){
+  .nav{display:flex;overflow-x:auto;white-space:nowrap;gap:6px;padding:7px 10px;}
+  .nav a{flex:none;margin:2px 0;box-shadow:none}
+  .hero-banner{max-height:170px;object-fit:contain}
+  #search{padding-top:12px}
+  #search h2{margin:8px 0}
+  .search-card{padding:14px}
 }
 .strain-details p{margin:9px 0}
 .label{color:#39ff14;font-weight:bold}
@@ -291,14 +301,45 @@ footer{
 </header>
 
 <nav class="nav">
-  <a href="#pricing">Pricing</a>
   <a href="#search">Search</a>
   <a href="#autoFem">Auto / Fem</a>
   <a href="#fastFlower">Fast Flower</a>
   <a href="#juneDrop">June '26</a>
   <a href="#fallDrop">Fall '26</a>
+  <a href="#pricing">Pricing</a>
   <a href="#order">Order</a>
 </nav>
+
+<section id="search" aria-labelledby="catalog-heading">
+  <h2 id="catalog-heading">Search Catalog</h2>
+  <div class="search-card">
+    <label for="searchInput">Find a strain</label>
+    <input id="searchInput" type="search" placeholder="Search names, lineage, and descriptions">
+    <div class="catalog-filters">
+      <label>Type
+        <select id="catalogType">
+          <option value="all">All types</option>
+          <option value="auto">Auto / Fem</option>
+          <option value="fast">Fast Flower</option>
+        </select>
+      </label>
+      <label>Release
+        <select id="catalogRelease">
+          <option value="all">All releases</option>
+          <option value="june">June ’26</option>
+          <option value="fall">Fall ’26</option>
+        </select>
+      </label>
+    </div>
+    <details class="alphabet-control">
+      <summary>Browse A–Z <span id="letterSelection"></span></summary>
+      <div id="letterFilters"></div>
+    </details>
+    <button type="button" class="clear-btn" id="clearFilters">Clear Filters</button>
+    <div class="result-count" id="resultCount" role="status" aria-atomic="true"></div>
+  </div>
+  <div id="catalogList"></div>
+</section>
 
 <section id="pricing">
   <h2>Pricing</h2>
@@ -313,43 +354,6 @@ footer{
     <strong>Shipping</strong><br>
     All orders add $10 shipping.
   </div>
-</section>
-
-<section id="search">
-  <h2>Search Catalog</h2>
-  <div class="search-card">
-    <input
-      id="searchInput"
-      type="text"
-      placeholder="Search anything: F3, garlic, diesel, berry..."
-    >
-    <div id="letterFilters"></div>
-    <button class="clear-btn" id="clearFilters">
-      Clear Search
-    </button>
-    <div class="result-count" id="resultCount"></div>
-  </div>
-</section>
-
-<section id="autoFem">
-  <h2>Auto / Fem</h2>
-  <div id="autoFemList"></div>
-</section>
-
-<section id="fastFlower">
-  <h2>⚡ Fast Flowering</h2>
-  <div id="fastFlowerList"></div>
-</section>
-
-<section id="juneDrop">
-  <h2>🔥 June '26 Drop</h2>
-  <div id="juneDropList"></div>
-</section>
-
-<section id="fallDrop">
-  <h2>Fall 2026 Drop</h2>
-  <p>16 New AFA Genetics Auto Fem Releases</p>
-  <div id="fallDropList"></div>
 </section>
 
 <section id="order">
@@ -435,17 +439,10 @@ import strainImages from "./data/strainImages.js";
 
 /* ELEMENTS */
 
-const autoFemList =
-  document.getElementById("autoFemList");
-
-const fastFlowerList =
-  document.getElementById("fastFlowerList");
-
-const juneDropList =
-  document.getElementById("juneDropList");
-
-const fallDropList =
-  document.getElementById("fallDropList");
+const catalogList = document.getElementById("catalogList");
+const catalogType = document.getElementById("catalogType");
+const catalogRelease = document.getElementById("catalogRelease");
+const letterSelection = document.getElementById("letterSelection");
 
 const searchInput =
   document.getElementById("searchInput");
@@ -582,58 +579,9 @@ function getImagePath(strain) {
   return rawImage;
 }
 
-/* LAZY IMAGE LOADING */
-
-let imageObserver = null;
-
-function disconnectImageObserver() {
-  if (imageObserver) {
-    imageObserver.disconnect();
-    imageObserver = null;
-  }
-}
-
-function loadImage(img) {
-  if (!img || img.dataset.loaded === "true") return;
-
-  const source = img.dataset.src;
-  if (!source) return;
-
-  img.dataset.loaded = "true";
-  img.src = source;
-  img.removeAttribute("data-src");
-}
-
-function initLazyImages() {
-  disconnectImageObserver();
-
-  const images =
-    document.querySelectorAll(".lazy-strain-img[data-src]");
-
-  if (!images.length) return;
-
-  if (!("IntersectionObserver" in window)) {
-    images.forEach(loadImage);
-    return;
-  }
-
-  imageObserver = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-      loadImage(entry.target);
-      imageObserver.unobserve(entry.target);
-    });
-  },{
-    rootMargin:"200px 0px 200px 0px",
-    threshold:0.01
-  });
-
-  images.forEach(img => imageObserver.observe(img));
-}
-
 /* STRAIN CARDS */
 
-function renderStrain(strain) {
+function renderStrain(strain,index) {
   const image = getImagePath(strain);
   const safeName = escapeHtml(strain.name);
   const safeType = escapeHtml(strain.type || "Auto Fem");
@@ -642,25 +590,17 @@ function renderStrain(strain) {
   return `
     <div class="strain-card">
 
-      ${image ? `
-        <img
-          data-src="${escapeHtml(image)}"
-          class="strain-img lazy-strain-img"
-          alt="${safeName}"
-          loading="lazy"
-          decoding="async"
-          fetchpriority="low"
-          data-loaded="false"
-          onerror="this.style.display='none'"
-        >
-      ` : ""}
-
-      <button class="strain-button" type="button">
-        ${safeName}
-        <span>+</span>
+      <button class="strain-button" type="button" aria-expanded="false" aria-controls="strain-details-${index}">
+        ${image ? `<img src="${escapeHtml(image)}" class="strain-thumb" alt="" width="64" height="56" loading="lazy" decoding="async" onerror="this.remove()">` : ""}
+        <span class="strain-summary">
+          <strong>${safeName}</strong>
+          <small>${safeType}${strain.drop ? " · " + escapeHtml(strain.drop) : ""}${soldOut ? " · Sold out" : ""}</small>
+        </span>
+        <span class="strain-indicator" aria-hidden="true">+</span>
       </button>
 
-      <div class="strain-details">
+      <div class="strain-details" id="strain-details-${index}" hidden>
+        ${image ? `<img data-src="${escapeHtml(image)}" class="strain-img" alt="${safeName}" decoding="async" onerror="this.remove()">` : ""}
         ${field("Type",strain.type || "Auto Fem")}
         ${field("Drop",strain.drop)}
         ${field("Lineage",strain.lineage)}
@@ -735,19 +675,32 @@ function searchableText(strain) {
   ].filter(Boolean).join(" ").toLowerCase();
 }
 
-function filterList(list) {
-  const query = searchInput.value.trim().toLowerCase();
+const catalog = [
+  ...(strains.autoFem || []).map(strain => ({...strain, catalogType:"auto"})),
+  ...(strains.fastFlower || []).map(strain => ({...strain, catalogType:"fast"})),
+  ...(strains.fall2026 || []).map(strain => ({...strain, catalogType:"auto"}))
+].map(strain => ({
+  ...strain,
+  catalogRelease: strain.drop === "June 2026" ? "june" :
+    strain.drop === "Fall 2026" ? "fall" : "other",
+  searchName: strain.name.toLowerCase(),
+  searchText: searchableText(strain)
+}));
 
-  return list.filter(strain => {
-    const matchesSearch =
-      !query || searchableText(strain).includes(query);
-
-    const matchesLetter =
-      activeLetter === "All" ||
-      strain.name.toUpperCase().startsWith(activeLetter);
-
-    return matchesSearch && matchesLetter;
-  });
+function filteredCatalog(query,letter,type,release) {
+  query = query.trim().toLowerCase();
+  function rank(strain) {
+    if (!query || strain.searchName === query) return 0;
+    if (strain.searchName.startsWith(query)) return 1;
+    if (strain.searchName.includes(query)) return 2;
+    return 3;
+  }
+  return catalog.filter(strain =>
+    (!query || strain.searchText.includes(query)) &&
+    (letter === "All" || strain.name.toUpperCase().startsWith(letter)) &&
+    (type === "all" || strain.catalogType === type) &&
+    (release === "all" || strain.catalogRelease === release)
+  ).sort((a,b) => rank(a) - rank(b));
 }
 
 /* CART */
@@ -991,15 +944,16 @@ function bindCardClicks() {
     .forEach(button => {
       button.addEventListener("click",() => {
         const details = button.nextElementSibling;
-        const icon = button.querySelector("span");
-
-        const open =
-          details.style.display === "block";
-
-        details.style.display =
-          open ? "none" : "block";
-
+        const icon = button.querySelector(".strain-indicator");
+        const open = !details.hidden;
+        details.hidden = open;
+        button.setAttribute("aria-expanded", String(!open));
         icon.textContent = open ? "+" : "−";
+        const artwork = details.querySelector("img[data-src]");
+        if (!open && artwork) {
+          artwork.src = artwork.dataset.src;
+          artwork.removeAttribute("data-src");
+        }
       });
     });
 
@@ -1017,117 +971,81 @@ function bindCardClicks() {
     });
 }
 
-/* ACTIVE LETTER */
-
-function updateActiveButton() {
-  document.querySelectorAll(".letter-btn")
-    .forEach(button => {
-      button.classList.toggle(
-        "active",
-        button.dataset.letter === activeLetter
-      );
-    });
-}
-
-/* JUNE DROP */
-
-function getJuneDropStrains() {
-  const juneAuto = (strains.autoFem || [])
-    .filter(strain => strain.drop === "June 2026");
-
-  const juneFast = (strains.fastFlower || [])
-    .filter(strain => strain.drop === "June 2026");
-
-  return [...juneAuto,...juneFast];
-}
-
-/* FALL 2026 DROP */
-
-function getFallDropStrains() {
-  return strains.fall2026 || [];
-}
-
-/* MAIN RENDER */
+/* CATALOG RENDER AND FILTERS */
 
 function renderAll() {
-  disconnectImageObserver();
-
-  const filteredAuto =
-    filterList(strains.autoFem || []);
-
-  const filteredFast =
-    filterList(strains.fastFlower || []);
-
-  const filteredJune =
-    filterList(getJuneDropStrains());
-
-  const filteredFall =
-    filterList(getFallDropStrains());
-
-  autoFemList.innerHTML =
-    filteredAuto.map(renderStrain).join("");
-
-  fastFlowerList.innerHTML =
-    filteredFast.map(renderStrain).join("");
-
-  juneDropList.innerHTML =
-    filteredJune.map(renderStrain).join("");
-
-  fallDropList.innerHTML =
-    filteredFall.map(renderStrain).join("");
-
-  const total =
-    filteredAuto.length +
-    filteredFast.length +
-    filteredJune.length +
-    filteredFall.length;
-
-  resultCount.textContent =
-    `Showing ${total} result${total === 1 ? "" : "s"}`;
-
-  updateActiveButton();
+  const matches = filteredCatalog(searchInput.value,activeLetter,catalogType.value,catalogRelease.value);
+  catalogList.innerHTML = matches.length ? matches.map(renderStrain).join("") :
+    '<p class="empty-catalog">No matching strains. Try a different search or clear the filters.</p>';
+  resultCount.textContent = `Showing ${matches.length} result${matches.length === 1 ? "" : "s"}`;
+  letterSelection.textContent = activeLetter === "All" ? "" : "· " + activeLetter;
+  letterFilters.querySelectorAll(".letter-btn").forEach(button => {
+    const active = button.dataset.letter === activeLetter;
+    button.classList.toggle("active",active);
+    button.setAttribute("aria-pressed",String(active));
+  });
   bindCardClicks();
-  initLazyImages();
   renderCart();
 }
 
-/* LETTER FILTER */
-
+let searchTimer = null;
 letterFilters.addEventListener("click",event => {
   if (!event.target.matches(".letter-btn")) return;
-
   activeLetter = event.target.dataset.letter;
-
+  clearCatalogHash();
   localStorage.setItem("afaLetter",activeLetter);
+  clearTimeout(searchTimer);
   renderAll();
 });
 
-/* SEARCH DEBOUNCE */
-
-let searchTimer = null;
-
 searchInput.addEventListener("input",() => {
   activeLetter = "All";
-
+  clearCatalogHash();
   localStorage.setItem("afaSearch",searchInput.value);
   localStorage.setItem("afaLetter",activeLetter);
-
   clearTimeout(searchTimer);
-
-  searchTimer = setTimeout(() => {
-    renderAll();
-  },180);
+  searchTimer = setTimeout(renderAll,180);
 });
 
-/* CLEAR FILTERS */
-
-clearFilters.addEventListener("click",() => {
+const catalogHashFilters = {
+  "#autoFem": ["auto","all"], "#fastFlower": ["fast","all"],
+  "#juneDrop": ["all","june"], "#fallDrop": ["all","fall"]
+};
+function applyCatalogHash() {
+  const filters = catalogHashFilters[location.hash];
+  if (!filters) return;
+  clearTimeout(searchTimer);
+  [catalogType.value,catalogRelease.value] = filters;
+  resetQuery();
+  renderAll();
+  document.getElementById("search").scrollIntoView();
+}
+window.addEventListener("hashchange",applyCatalogHash);
+document.querySelector(".nav").addEventListener("click",event => {
+  const link = event.target.closest("a");
+  if (link?.hash === location.hash && catalogHashFilters[link.hash]) applyCatalogHash();
+});
+function resetQuery() {
   searchInput.value = "";
   activeLetter = "All";
-
   localStorage.removeItem("afaSearch");
   localStorage.removeItem("afaLetter");
-
+}
+function clearCatalogHash() {
+  if (catalogHashFilters[location.hash]) history.replaceState(null,"","#search");
+}
+for (const select of [catalogType,catalogRelease]) {
+  select.addEventListener("change",() => {
+    clearTimeout(searchTimer);
+    clearCatalogHash();
+    renderAll();
+  });
+}
+clearFilters.addEventListener("click",() => {
+  clearTimeout(searchTimer);
+  resetQuery();
+  catalogType.value = catalogRelease.value = "all";
+  clearCatalogHash();
   renderAll();
 });
 
@@ -1165,7 +1083,8 @@ clearCartBtn.addEventListener("click",() => {
 
 /* INITIAL PAGE LOAD */
 
-renderAll();
+if (catalogHashFilters[location.hash]) applyCatalogHash();
+else renderAll();
 
 </script>
 </body>
