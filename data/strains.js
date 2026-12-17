@@ -7,7 +7,8 @@ const strains = {
       ease: "8",
       yield: "Large",
       time: "9 weeks",
-      flavor: "Frosty citrus-gas, compact growth, forgiving"
+      flavor: "Frosty citrus-gas, compact growth, forgiving",
+      dominance: "Hybrid"
     },
     {
       name: "Platinum Frosted Terps",
@@ -15,7 +16,8 @@ const strains = {
       ease: "8",
       yield: "Large",
       time: "9-10 weeks",
-      flavor: "Extra dense, resin heavy, sweet profile, slight stretch"
+      flavor: "Extra dense, resin heavy, sweet profile, slight stretch",
+      dominance: "Hybrid"
     },
     {
       name: "Glazed Oreoz",
@@ -24,7 +26,8 @@ const strains = {
       yield: "Large",
       time: "9-10 weeks",
       lineage: "Frosted Terps x Freezer Burnt x Jelly Donuts x Oreoz",
-      flavor: "Cookie dough sweetness, thick resin, heavy couch lock"
+      flavor: "Cookie dough sweetness, thick resin, heavy couch lock",
+      dominance: "Hybrid"
     },
     {
       name: "Ice Catcher",
@@ -33,7 +36,8 @@ const strains = {
       yield: "Large",
       time: "9-10 weeks",
       lineage: "White Out x Iced Out x Grease Town Monkey x Headband",
-      flavor: "Icy menthol, sweet fruit, strong head to body high"
+      flavor: "Icy menthol, sweet fruit, strong head to body high",
+      dominance: "Hybrid"
     },
     {
       name: "Biscotti Crunch",
@@ -42,7 +46,8 @@ const strains = {
       yield: "Large",
       time: "9-10 weeks",
       lineage: "Biscotti x Platinum Frosted Terps x Trix",
-      flavor: "Nutty cookie dough, dense frost, heavy indica stone"
+      flavor: "Nutty cookie dough, dense frost, heavy indica stone",
+      dominance: "Hybrid"
     },
     {
       name: "Cosmic Crunch",
@@ -51,7 +56,8 @@ const strains = {
       yield: "Large",
       time: "9-10 weeks",
       lineage: "Sour Trix x Frosted Terps x Jelly Donuts",
-      flavor: "Tart citrus berry, sugary donut finish, balanced high"
+      flavor: "Tart citrus berry, sugary donut finish, balanced high",
+      dominance: "Hybrid"
     },
     {
       name: "London Frost",
@@ -60,7 +66,8 @@ const strains = {
       yield: "Large",
       time: "9-10 weeks",
       lineage: "London Pound Cake x Platinum Frosted Terps x Ice Cream Cake",
-      flavor: "Vanilla cake, creamy berry, mellow body stone"
+      flavor: "Vanilla cake, creamy berry, mellow body stone",
+      dominance: "Hybrid"
     },
     {
       name: "Frostbite",
@@ -69,7 +76,8 @@ const strains = {
       yield: "Large",
       time: "9-10 weeks",
       lineage: "Frost Monster x Frosted Terps F3 x Freezer Burnt",
-      flavor: "Icy diesel lemon, heavy sedative, super frosty"
+      flavor: "Icy diesel lemon, heavy sedative, super frosty",
+      dominance: "Hybrid"
     },
     {
       name: "Monkey Business F3",
@@ -77,7 +85,8 @@ const strains = {
       ease: "8",
       yield: "Large",
       time: "9 weeks",
-      flavor: "Fruit gas, tight nodes, easy control, uplifting then mellow"
+      flavor: "Fruit gas, tight nodes, easy control, uplifting then mellow",
+      dominance: "Hybrid"
     },
     {
       name: "Monkey Bash",
@@ -86,7 +95,8 @@ const strains = {
       yield: "Large",
       time: "9-10 weeks",
       lineage: "Gorilla Cookies x Monkey Business x Gorilla Glue #4",
-      flavor: "Cookie gas punch, sticky resin, balanced to heavy body"
+      flavor: "Cookie gas punch, sticky resin, balanced to heavy body",
+      dominance: "Hybrid"
     },
     {
       name: "Skunky Monkey",
@@ -95,7 +105,8 @@ const strains = {
       yield: "Large",
       time: "9-10 weeks",
       lineage: "Mendo Skunky Garlic x Monkey Business F3 x Hunch Punch F3",
-      flavor: "Garlic skunk funk, sweet fruit gas, heavy relaxing punch"
+      flavor: "Garlic skunk funk, sweet fruit gas, heavy relaxing punch",
+      dominance: "Hybrid"
     },
     {
       name: "Exotic Monkey Truffles",
@@ -104,7 +115,8 @@ const strains = {
       yield: "Large",
       time: "9-10 weeks",
       lineage: "Monkey Business x Blue Truffle OG x Platinum Frosted Terps",
-      flavor: "Chocolate truffle sweetness, earthy blue gas, mellow couch lock"
+      flavor: "Chocolate truffle sweetness, earthy blue gas, mellow couch lock",
+      dominance: "Hybrid"
     },
     {
       name: "Brain Teaser",
@@ -113,7 +125,8 @@ const strains = {
       yield: "Large",
       time: "9-10 weeks",
       lineage: "Monkey Business x Galaxy Brain x Ice Monster Cookies",
-      flavor: "Fruity gas swirl, icy cookie finish, cerebral into full body"
+      flavor: "Fruity gas swirl, icy cookie finish, cerebral into full body",
+      dominance: "Hybrid"
     },
     {
       name: "Moneymaker",
@@ -122,7 +135,8 @@ const strains = {
       yield: "Large",
       time: "9-10 weeks",
       lineage: "Permanent Marker x The Perm x Monkey Business x FA-KAWI Sour",
-      flavor: "Sharp marker gas, sour citrus edge, heavy euphoric stone"
+      flavor: "Sharp marker gas, sour citrus edge, heavy euphoric stone",
+      dominance: "Hybrid"
     },
     {
       name: "91 Monkeys",
@@ -131,7 +145,8 @@ const strains = {
       yield: "Large",
       time: "9-10 weeks",
       lineage: "Chem 91 x Monkey Business x Kushmints",
-      flavor: "Chem funk, minty tropical punch, balanced nostalgic high"
+      flavor: "Chem funk, minty tropical punch, balanced nostalgic high",
+      dominance: "Hybrid"
     },
     {
       name: "Frozen Yeti",
@@ -140,28 +155,32 @@ const strains = {
       yield: "Large",
       time: "9-10 weeks",
       lineage: "Frostbanger x Monkey Business x Greasetown Monkey",
-      flavor: "Icy diesel, greasy fruit, dense colas, heavy body with clean head"
+      flavor: "Icy diesel, greasy fruit, dense colas, heavy body with clean head",
+      dominance: "Hybrid"
     },
     {
       name: "Wave Runner",
       thc: "28-32%",
       yield: "Heavy",
       lineage: "Trop Cookies x Gorilla Cookies x Cowboy Cookies",
-      flavor: "Tropical fruit, diesel fuel, sweet vanilla"
+      flavor: "Tropical fruit, diesel fuel, sweet vanilla",
+      dominance: "Hybrid"
     },
     {
       name: "Arctic Blast",
       thc: "28-32%",
       yield: "Heavy",
       lineage: "Whirlwind Cookies x Gorilla Cookies x Runts",
-      flavor: "Frosty mint, candy grape, earthy pine"
+      flavor: "Frosty mint, candy grape, earthy pine",
+      dominance: "Hybrid"
     },
     {
       name: "Oreo Frosting",
       thc: "28-32%",
       yield: "Heavy",
       lineage: "Birthday Cake Oreos x Gorilla Cookies x Wedding Cake",
-      flavor: "Sweet frosting, chocolate crumb, creamy vanilla cake"
+      flavor: "Sweet frosting, chocolate crumb, creamy vanilla cake",
+      dominance: "Hybrid"
     },
     {
       name: "Earthquake Typhoon",
@@ -170,35 +189,40 @@ const strains = {
       lineage: "MGK x Gorilla Cookies x Headband",
       flavor: "Sweet berry, sour diesel haze, earthy pine",
       exotic: true,
-      note: "Not public yet"
+      note: "Not public yet",
+      dominance: "Hybrid"
     },
     {
       name: "Gorilla Snacks",
       thc: "28-32%",
       yield: "Heavy",
       lineage: "Banana OG x Chem 91 x Gorilla Cookies",
-      flavor: "Ripe banana, fuel citrus, sweet cookie dough"
+      flavor: "Ripe banana, fuel citrus, sweet cookie dough",
+      dominance: "Hybrid"
     },
     {
       name: "Gorilla Kush",
       thc: "28-32%",
       yield: "Heavy",
       lineage: "91 Monkeys x Gorilla Cookies x OG Kush Mints x Banana OG",
-      flavor: "Banana peel, mint frost, earthy fuel"
+      flavor: "Banana peel, mint frost, earthy fuel",
+      dominance: "Hybrid"
     },
     {
       name: "Brain Freeze",
       thc: "28-32%",
       yield: "Heavy",
       lineage: "Freezer Burnt x Gorilla Cookies x Frost Monster",
-      flavor: "Icy menthol, sweet cookie, frosty pine"
+      flavor: "Icy menthol, sweet cookie, frosty pine",
+      dominance: "Hybrid"
     },
     {
       name: "Space Cookies",
       thc: "28-32%",
       yield: "Heavy",
       lineage: "Gorilla Cookies x Monkey Business x Headband",
-      flavor: "Banana funk, sour diesel, creamy cookie haze"
+      flavor: "Banana funk, sour diesel, creamy cookie haze",
+      dominance: "Hybrid"
     },
     {
       name: "Grapefruit Sour D F3",
@@ -223,22 +247,26 @@ const strains = {
     {
       name: "Silent Nights",
       type: "Auto Fem",
-      lineage: "Fa-Kawi Sour x Chem 91 x Kush Mintz x Arabian Nights"
+      lineage: "Fa-Kawi Sour x Chem 91 x Kush Mintz x Arabian Nights",
+      dominance: "Hybrid"
     },
     {
       name: "Fa-Kawi Sour",
       type: "Auto Fem",
-      lineage: "Sour D x NYC Sour D x West Coast Sour D x Super Sour"
+      lineage: "Sour D x NYC Sour D x West Coast Sour D x Super Sour",
+      dominance: "Hybrid"
     },
     {
       name: "Sour Trix",
       type: "Auto Fem",
-      lineage: "Silent Nights x Trix x Lemon Kix x Super Sour"
+      lineage: "Silent Nights x Trix x Lemon Kix x Super Sour",
+      dominance: "Hybrid"
     },
     {
       name: "Santa's Sour",
       type: "Auto Fem",
-      lineage: "Fa-Kawi Sour x NYC Diesel x Italian Lemon Drop Cookies x Gummie Blast"
+      lineage: "Fa-Kawi Sour x NYC Diesel x Italian Lemon Drop Cookies x Gummie Blast",
+      dominance: "Hybrid"
     },
     {
       name: "Hunch Punch F3",
@@ -878,7 +906,8 @@ const strains = {
       name: "Blueberry Milkshake",
       type: "Auto Fem",
       status: "SOLD OUT",
-      description: "This strain is currently unavailable. Original genetics and artwork remain in our archive for reference and possible future releases."
+      description: "This strain is currently unavailable. Original genetics and artwork remain in our archive for reference and possible future releases.",
+      dominance: "Hybrid"
     },
     {
       name: "Berry's Breath",
@@ -1083,7 +1112,8 @@ const strains = {
     {
       name: "Hunch Punch F2",
       type: "Auto Fem",
-      lineage: "Blackberry x Skunk x GMO8"
+      lineage: "Blackberry x Skunk x GMO8",
+      dominance: "Hybrid"
     },
     {
       name: "Tropicana Cherry",
@@ -1093,7 +1123,8 @@ const strains = {
       lineage: "Tropicana Cookies x Tropicana Cherry x Tropicana Cookies",
       thc: "29.8%",
       terpenes: "Limonene, Caryophyllene, Myrcene",
-      flavor: "Bright tropical citrus, sweet cherry candy, warm cookie dough"
+      flavor: "Bright tropical citrus, sweet cherry candy, warm cookie dough",
+      dominance: "Hybrid"
     },
     {
       name: "Midnight Cherries",
@@ -1103,7 +1134,8 @@ const strains = {
       lineage: "Cherry Cola R3 x Burgundy Cherry x Forgetful Cherries",
       thc: "28.7%",
       terpenes: "Limonene, Caryophyllene, Myrcene",
-      flavor: "Dark cherry cola, sweet berry candy, subtle earthy spice"
+      flavor: "Dark cherry cola, sweet berry candy, subtle earthy spice",
+      dominance: "Hybrid"
     },
     {
       name: "Scrambled Chaos",
@@ -1113,7 +1145,8 @@ const strains = {
       lineage: "Whiskey Zulu x Wave Runner x London Pound Cake",
       thc: "30.4%",
       terpenes: "Caryophyllene, Limonene, Myrcene",
-      flavor: "Sweet berry cake, citrus zest, creamy vanilla with earthy undertones"
+      flavor: "Sweet berry cake, citrus zest, creamy vanilla with earthy undertones",
+      dominance: "Hybrid"
     },
     {
       name: "Code Breaker",
@@ -1123,7 +1156,8 @@ const strains = {
       lineage: "Headband x Tropicana Cookies x Animal Mints",
       thc: "31.2%",
       terpenes: "Caryophyllene, Limonene, Myrcene",
-      flavor: "Spicy mint, sweet citrus cookies, earthy diesel"
+      flavor: "Spicy mint, sweet citrus cookies, earthy diesel",
+      dominance: "Hybrid"
     },
     {
       name: "Donut Cookies",
@@ -1133,7 +1167,8 @@ const strains = {
       lineage: "Jelly Donuts x Burgundy Cherry x Papaya Cookies",
       thc: "29.1%",
       terpenes: "Limonene, Caryophyllene, Myrcene",
-      flavor: "Sweet jelly donut, ripe cherry, tropical papaya with creamy cookie finish"
+      flavor: "Sweet jelly donut, ripe cherry, tropical papaya with creamy cookie finish",
+      dominance: "Hybrid"
     },
     {
       name: "Cherry Berry Blast",
@@ -1143,7 +1178,8 @@ const strains = {
       lineage: "Midnight Cherries x OG Kush Mints x Cherry Cola R3",
       thc: "30.8%",
       terpenes: "Limonene, Caryophyllene, Myrcene",
-      flavor: "Explosive cherry, sweet berry, fizzy cola with minty kush undertones"
+      flavor: "Explosive cherry, sweet berry, fizzy cola with minty kush undertones",
+      dominance: "Hybrid"
     },
     {
       name: "Tropical Gorilla",
@@ -1153,7 +1189,8 @@ const strains = {
       lineage: "MGK Auto x Tropicana Cookies x Gorilla Kush",
       thc: "32.1%",
       terpenes: "Limonene, Caryophyllene, Myrcene",
-      flavor: "Sweet tropical pineapple, bright citrus, earthy gorilla funk"
+      flavor: "Sweet tropical pineapple, bright citrus, earthy gorilla funk",
+      dominance: "Hybrid"
     },
     {
       name: "Apple Muffins",
@@ -1162,7 +1199,8 @@ const strains = {
       image: "/images/apple-muffins.jpeg",
       lineage: "Blueberry Muffins × Apple Fritter × Sweet & Sour Apple",
       terpenes: "Myrcene, Caryophyllene, Limonene, Pinene",
-      flavor: "Fresh baked apple muffin, tart green apple, creamy vanilla, warm cinnamon"
+      flavor: "Fresh baked apple muffin, tart green apple, creamy vanilla, warm cinnamon",
+      dominance: "Hybrid"
     },
     {
       name: "Sour Kushberry",
@@ -1173,7 +1211,8 @@ const strains = {
       image: "/images/sour-kushberry.jpeg",
       lineage: "Grape Walker Kush × Apple Fritter × Fukawi Sour",
       terpenes: "Caryophyllene, Myrcene, Limonene",
-      flavor: "Sour grape candy, tart green apple, deep kush earth"
+      flavor: "Sour grape candy, tart green apple, deep kush earth",
+      dominance: "Hybrid"
     },
     {
       name: "Luscious Melon",
@@ -1182,7 +1221,8 @@ const strains = {
       image: "/images/luscious-melon.png",
       lineage: "Sha Sha Sherb × Apple Muffins × Cantaloupe Kush",
       terpenes: "Limonene, Myrcene, Linalool",
-      flavor: "Ripe cantaloupe, creamy sherbet, baked apple pastry"
+      flavor: "Ripe cantaloupe, creamy sherbet, baked apple pastry",
+      dominance: "Hybrid"
     },
     {
       name: "Candy Paint",
@@ -1193,7 +1233,8 @@ const strains = {
       image: "/images/candy-paint.jpeg",
       lineage: "Sugar Rush × Sour Apple × Apple Muffins",
       terpenes: "Limonene, Caryophyllene, Myrcene",
-      flavor: "Sweet candy shell, puckering sour apple, sugary muffin dough"
+      flavor: "Sweet candy shell, puckering sour apple, sugary muffin dough",
+      dominance: "Hybrid"
     },
     {
       name: "Galactic Jelly",
@@ -1202,7 +1243,8 @@ const strains = {
       image: "/images/galactic-jelly.png",
       lineage: "Moon Oreos × Apple Fritter × Jelly Donut",
       terpenes: "Caryophyllene, Limonene, Humulene",
-      flavor: "Sweet jelly-filled donut, creamy cookies and cream, fried dough"
+      flavor: "Sweet jelly-filled donut, creamy cookies and cream, fried dough",
+      dominance: "Hybrid"
     },
     {
       name: "The Schwartz",
@@ -1211,7 +1253,8 @@ const strains = {
       image: "/images/the-schwartz.png",
       lineage: "Galaxy Brain × Apple Muffins × Brain Freeze",
       terpenes: "Myrcene, Pinene, Limonene",
-      flavor: "Sweet baked apple, creamy muffin, icy fruit punch"
+      flavor: "Sweet baked apple, creamy muffin, icy fruit punch",
+      dominance: "Hybrid"
     },
     {
       name: "Arabian Apples",
@@ -1221,7 +1264,8 @@ const strains = {
       lineage: "Arabian Nights × Sour Apple × Gorilla Kush",
       thc: "29-30%",
       terpenes: "Earthy cinnamon apple bran muffin with an Apple Jax twist",
-      flavor: "Tart green apple, exotic spices, deep earthy kush"
+      flavor: "Tart green apple, exotic spices, deep earthy kush",
+      dominance: "Hybrid"
     }
   ],
 
@@ -1231,28 +1275,32 @@ const strains = {
       type: "Fast Flower",
       lineage: "Cereal Milk x Jealousy x Sour Jealousy",
       flavor: "Watermelon, creamy cereal, diesel",
-      time: "5.5-7 weeks"
+      time: "5.5-7 weeks",
+      dominance: "Hybrid"
     },
     {
       name: "Super Jealous",
       type: "Fast Flower",
       lineage: "Super Boof x Sour Jealousy x Jealousy",
       flavor: "Sweet berry, citrus, gas",
-      time: "5.5-7 weeks"
+      time: "5.5-7 weeks",
+      dominance: "Hybrid"
     },
     {
       name: "Jealous Zombie",
       type: "Fast Flower",
       lineage: "Sour Jealousy x Jealousy x Zombie Death Fuck",
       flavor: "Mint cookie, diesel funk",
-      time: "5.5-7 weeks"
+      time: "5.5-7 weeks",
+      dominance: "Hybrid"
     },
     {
       name: "Smell My Fingerz",
       type: "Fast Flower",
       lineage: "Hollywood Roadkill x Monkey Breath",
       flavor: "Skunk, garlic, kush",
-      time: "5.5-7 weeks"
+      time: "5.5-7 weeks",
+      dominance: "Hybrid"
     },
     {
       name: "Lion Fuel",
@@ -1263,7 +1311,8 @@ const strains = {
       terpenes: "Berry Gas Diesel Menthol",
       flavor: "Sweet berry tart, cherry cola, thick diesel gas, peppery spice, icy menthol-diesel",
       description: "Lion Fuel is a straight-up badass. Loud, gassy, berry-sweet with that signature menthol-diesel kick.",
-      time: "Fast Flower"
+      time: "Fast Flower",
+      dominance: "Hybrid"
     },
     {
       name: "Frozen Fury",
@@ -1274,7 +1323,8 @@ const strains = {
       terpenes: "Lime Gas Frosted Diesel",
       flavor: "Bright lime zest, sweet candy, thick gassy diesel, peppery spice, earthy frost",
       description: "Frozen Fury is a straight beast — loud lime gas with serious frost and glue power.",
-      time: "Fast Flower"
+      time: "Fast Flower",
+      dominance: "Hybrid"
     },
     {
       name: "Phantom Eclipse",
@@ -1285,7 +1335,8 @@ const strains = {
       terpenes: "Orange Citrus Burnt Rubber Funk",
       flavor: "Sweet orange candy, citrus peel, burnt rubber, spicy gas, funky orange diesel",
       description: "Phantom Eclipse is a straight menace — dark, loud, and powerful.",
-      time: "Fast Flower"
+      time: "Fast Flower",
+      dominance: "Hybrid"
     }
   ],
 
@@ -1326,7 +1377,8 @@ const strains = {
       thc: "29-33%",
       time: "75-85 days",
       terpenes: "Caryophyllene, Limonene, Myrcene",
-      flavor: "Lime-Candy, Berry, Diesel-Gas"
+      flavor: "Lime-Candy, Berry, Diesel-Gas",
+      dominance: "Hybrid"
     },
     {
       name: "Dirty Money",
@@ -1346,7 +1398,8 @@ const strains = {
       lineage: "GMO 8 × Dirty Money × Show Me Garlic",
       thc: "30%+",
       terpenes: "Myrcene, Caryophyllene, Limonene, Linalool, Humulene",
-      flavor: "Garlic, Fuel, Citrus, Earth, Spice"
+      flavor: "Garlic, Fuel, Citrus, Earth, Spice",
+      dominance: "Hybrid"
     },
     {
       name: "Galaxy Quest",
@@ -1356,7 +1409,8 @@ const strains = {
       thc: "29-32%",
       time: "8-9 weeks",
       terpenes: "Caryophyllene, Limonene, Myrcene, Linalool",
-      flavor: "Sweet candy grape, citrus zest, tropical fruit, light diesel"
+      flavor: "Sweet candy grape, citrus zest, tropical fruit, light diesel",
+      dominance: "Hybrid"
     },
     {
       name: "Midnight Snack",
@@ -1366,7 +1420,8 @@ const strains = {
       thc: "26-32%",
       time: "70-80 days",
       terpenes: "Caryophyllene, Myrcene, Limonene",
-      flavor: "Skunky, Tropical Candy, Creamy Berry, Gas"
+      flavor: "Skunky, Tropical Candy, Creamy Berry, Gas",
+      dominance: "Hybrid"
     },
     {
       name: "Purple Space Beltz",
