@@ -88,6 +88,11 @@ h2{
   margin:12px auto;
   max-width:650px;
 }
+.catalog-filters label:last-child{grid-column:1/-1}
+@media (min-width:660px){
+  .catalog-filters{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .catalog-filters label:last-child{grid-column:auto}
+}
 .search-card label{display:block;text-align:left;font-weight:bold}
 .search-card>label{max-width:650px;margin:0 auto 6px}
 #searchInput{display:block;box-sizing:border-box;margin:0 auto;width:100%;outline-offset:3px}
@@ -330,6 +335,15 @@ footer{
           <option value="fall">Fall ’26</option>
         </select>
       </label>
+      <label>Dominance
+        <select id="catalogDominance">
+          <option value="all">All dominance labels</option>
+          <option value="sativa">Sativa / Leaning</option>
+          <option value="indica">Indica / Leaning</option>
+          <option value="hybrid">Hybrid</option>
+          <option value="unknown">Not labeled</option>
+        </select>
+      </label>
     </div>
     <details class="alphabet-control">
       <summary>Browse A–Z <span id="letterSelection"></span></summary>
@@ -442,6 +456,7 @@ import strainImages from "./data/strainImages.js";
 const catalogList = document.getElementById("catalogList");
 const catalogType = document.getElementById("catalogType");
 const catalogRelease = document.getElementById("catalogRelease");
+const catalogDominance = document.getElementById("catalogDominance");
 const letterSelection = document.getElementById("letterSelection");
 
 const searchInput =
@@ -675,6 +690,15 @@ function searchableText(strain) {
   ].filter(Boolean).join(" ").toLowerCase();
 }
 
+function dominanceGroup(label) {
+  const normalized = String(label ?? "").trim().toLowerCase()
+    .replace(/[\u2010-\u2015-]/g, " ").replace(/\s+/g, " ");
+  if (/^(?:full )?sativa\b/.test(normalized)) return "sativa";
+  if (/^(?:full )?indica\b/.test(normalized)) return "indica";
+  if (/^(?:balanced )?hybrid(?: \(estimated\))?$/.test(normalized)) return "hybrid";
+  return "unknown";
+}
+
 const catalog = [
   ...(strains.autoFem || []).map(strain => ({...strain, catalogType:"auto"})),
   ...(strains.fastFlower || []).map(strain => ({...strain, catalogType:"fast"})),
@@ -683,11 +707,18 @@ const catalog = [
   ...strain,
   catalogRelease: strain.drop === "June 2026" ? "june" :
     strain.drop === "Fall 2026" ? "fall" : "other",
+  catalogDominance: dominanceGroup(strain.dominance),
   searchName: strain.name.toLowerCase(),
   searchText: searchableText(strain)
 }));
 
-function filteredCatalog(query,letter,type,release) {
+const dominanceCounts = {sativa:0, indica:0, hybrid:0, unknown:0};
+for (const strain of catalog) dominanceCounts[strain.catalogDominance]++;
+for (const option of catalogDominance.options) {
+  if (option.value !== "all") option.textContent += ` (${dominanceCounts[option.value]})`;
+}
+
+function filteredCatalog(query,letter,type,release,dominance = "all") {
   query = query.trim().toLowerCase();
   function rank(strain) {
     if (!query || strain.searchName === query) return 0;
@@ -699,7 +730,8 @@ function filteredCatalog(query,letter,type,release) {
     (!query || strain.searchText.includes(query)) &&
     (letter === "All" || strain.name.toUpperCase().startsWith(letter)) &&
     (type === "all" || strain.catalogType === type) &&
-    (release === "all" || strain.catalogRelease === release)
+    (release === "all" || strain.catalogRelease === release) &&
+    (dominance === "all" || strain.catalogDominance === dominance)
   ).sort((a,b) => rank(a) - rank(b));
 }
 
@@ -974,7 +1006,7 @@ function bindCardClicks() {
 /* CATALOG RENDER AND FILTERS */
 
 function renderAll() {
-  const matches = filteredCatalog(searchInput.value,activeLetter,catalogType.value,catalogRelease.value);
+  const matches = filteredCatalog(searchInput.value,activeLetter,catalogType.value,catalogRelease.value,catalogDominance.value);
   catalogList.innerHTML = matches.length ? matches.map(renderStrain).join("") :
     '<p class="empty-catalog">No matching strains. Try a different search or clear the filters.</p>';
   resultCount.textContent = `Showing ${matches.length} result${matches.length === 1 ? "" : "s"}`;
@@ -1016,6 +1048,7 @@ function applyCatalogHash() {
   if (!filters) return;
   clearTimeout(searchTimer);
   [catalogType.value,catalogRelease.value] = filters;
+  catalogDominance.value = "all";
   resetQuery();
   renderAll();
   document.getElementById("search").scrollIntoView();
@@ -1034,7 +1067,7 @@ function resetQuery() {
 function clearCatalogHash() {
   if (catalogHashFilters[location.hash]) history.replaceState(null,"","#search");
 }
-for (const select of [catalogType,catalogRelease]) {
+for (const select of [catalogType,catalogRelease,catalogDominance]) {
   select.addEventListener("change",() => {
     clearTimeout(searchTimer);
     clearCatalogHash();
@@ -1044,7 +1077,7 @@ for (const select of [catalogType,catalogRelease]) {
 clearFilters.addEventListener("click",() => {
   clearTimeout(searchTimer);
   resetQuery();
-  catalogType.value = catalogRelease.value = "all";
+  catalogType.value = catalogRelease.value = catalogDominance.value = "all";
   clearCatalogHash();
   renderAll();
 });
