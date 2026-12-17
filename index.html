@@ -714,8 +714,9 @@ const catalog = [
 
 const dominanceCounts = {sativa:0, indica:0, hybrid:0, unknown:0};
 for (const strain of catalog) dominanceCounts[strain.catalogDominance]++;
-for (const option of catalogDominance.options) {
-  if (option.value !== "all") option.textContent += ` (${dominanceCounts[option.value]})`;
+for (const option of Array.from(catalogDominance.options)) {
+  if (option.value === "unknown" && dominanceCounts.unknown === 0) option.remove();
+  else if (option.value !== "all") option.textContent += ` (${dominanceCounts[option.value]})`;
 }
 
 function filteredCatalog(query,letter,type,release,dominance = "all") {
